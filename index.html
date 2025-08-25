@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Knowvia</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  font-family: 'Georgia', serif;
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+body {
+  background: url('images/background.png') no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+  padding-top: 120px;
+  color: white;
+}
+.overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 40px;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(8px);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo span {
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+.logo img {
+  height: 90px;
+  width: 90px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+.nav {
+  display: flex;
+  gap: 25px;
+}
+.nav a {
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav a:hover {
+  color: #ddd;
+}
+
+/* Login box */
+.login-box {
+  margin: 40px 40px 20px auto;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  padding: 40px;
+  border-radius: 20px;
+  width: 600px;
+  max-width: 90%;
+  z-index: 2;
+  color: white;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.3);
+  float: right;
+}
+.login-box h3 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+}
+.role-toggle {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-bottom: 20px;
+}
+.role-toggle label {
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.login-form {
+  display: none;
+}
+.login-form.active {
+  display: block;
+}
+.login-form input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1rem;
+}
+.login-form input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.3);
+}
+.login-form input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+.login-form button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #2c3e50;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.login-form button:hover {
+  background-color: #e0e0e0;
+}
+.forgot {
+  text-align: right;
+  font-size: 0.9rem;
+  color: #f1f1f1;
+  margin-bottom: 20px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Sections */
+section {
+  clear: both;
+  padding: 50px 30px;
+  color: white;
+  background: linear-gradient(135deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
+  backdrop-filter: blur(12px);
+  margin: 40px 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,0.3);
+  animation: fadeIn 1s ease-in-out;
+}
+section h2 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 0 5px rgba(0,0,0,0.5);
+}
+section p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 850px;
+  margin: 0 auto 30px auto;
+  text-align: center;
+  color: #f0f0f0;
+}
+
+section form input,
+section form textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 1rem;
+}
+section form input:focus,
+section form textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.3);
+}
+section form input::placeholder,
+section form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+section form button {
+  background-color: white; 
+  color: black; 
+  font-weight: bold; 
+  border: none; 
+  padding: 12px 20px; 
+  border-radius: 8px; 
+  cursor: pointer;
+  transition: 0.3s;
+}
+section form button:hover {
+  background-color: #e0e0e0;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px 20px;
+  }
+  .nav {
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 10px;
+  }
+  .login-box {
+    float: none;
+    margin: 20px auto;
+  }
+  section {
+    margin: 20px;
+    padding: 30px 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- Header -->
+<div class="header">
+  <div class="logo">
+    <img src="images/logo.png" alt="Knowvia Logo" />
+    <span>Knowvia</span>
+  </div>
+  <div class="nav">
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#help">Help</a>
+    <a href="#team">Team</a>
+    <a href="#login">Login / Sign Up</a>
+  </div>
+</div>
+
+<!-- Login Box -->
+<div class="login-box" id="login">
+  <h3>Login</h3>
+  <div class="role-toggle">
+    <label><input type="radio" name="role" value="teacher" onchange="toggleRole('teacher')"> Teacher</label>
+    <label><input type="radio" name="role" value="learner" onchange="toggleRole('learner')"> Learner</label>
+  </div>
+
+  <div id="teacherForm" class="login-form">
+    <input type="text" placeholder="Email or Phone Number" />
+    <input type="password" placeholder="Password" />
+    <div class="forgot">Forgot Password?</div>
+    <button onclick="window.location.href='teacher.html'">Login as Teacher</button>
+  </div>
+
+  <div id="learnerForm" class="login-form">
+    <input type="text" placeholder="Email or Phone Number" />
+    <input type="password" placeholder="Password" />
+    <div class="forgot">Forgot Password?</div>
+    <button onclick="window.location.href='learner.html'">Login as Learner</button>
+  </div>
+</div>
+
+<!-- About Section -->
+<section id="about">
+  <h2>About Us</h2>
+  <p>
+    At <strong>Knowvia</strong>, we believe everyone has something valuable to teach — and something new to learn.  
+    Our platform bridges the gap between passionate teachers and curious learners, creating a vibrant skill-sharing community.  
+    Together, we’re empowering individuals and uplifting communities — one skill at a time.
+  </p>
+</section>
+
+<!-- Help Section -->
+<section id="help">
+  <h2>Help & Support</h2>
+  <p>
+    Have a question, suggestion, or need help?  
+    We’re here to assist you — simply fill out the form below and our team will reach out shortly.
+  </p>
+
+  <form style="max-width: 600px; margin: 0 auto; text-align: left;">
+    <input type="text" id="name" name="name" placeholder="Your Name">
+    <input type="email" id="email" name="email" placeholder="Your Email">
+    <textarea id="message" name="message" rows="5" placeholder="Your Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- Team Section -->
+<section id="team">
+  <h2>Meet the Team</h2>
+  <p>
+    At Knowvia, we are two passionate creators on a mission to empower communities through micro-learning and meaningful connections.
+  </p>
+
+  <div style="display: flex; justify-content: center; gap: 40px; margin-top: 30px; flex-wrap: wrap;">
+    <div style="text-align: center; max-width: 250px;">
+      <img src="images/mahathi.jpg" alt="Mahathi" style="width: 100%; border-radius: 15px; box-shadow: 0 0 10px rgba(0,0,0,0.3);" />
+      <h3 style="margin-top: 15px;">N.N.S.R. Mahathi</h3>
+      <p style="font-style: italic; color: #ccc;">Founder & Visionary</p>
+    </div>
+    <div style="text-align: center; max-width: 250px;">
+      <img src="images/lithifa.jpg" alt="Lithifa" style="width: 100%; border-radius: 15px; box-shadow: 0 0 10px rgba(0,0,0,0.3);" />
+      <h3 style="margin-top: 15px;">Lithifa</h3>
+      <p style="font-style: italic; color: #ccc;">Co-Founder & Technology Lead</p>
+    </div>
+  </div>
+</section>
+
+<!-- JavaScript for Role Toggle -->
+<script>
+function toggleRole(role) {
+  document.getElementById('teacherForm').classList.remove('active');
+  document.getElementById('learnerForm').classList.remove('active');
+  if (role === 'teacher') {
+    document.getElementById('teacherForm').classList.add('active');
+  } else {
+    document.getElementById('learnerForm').classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>

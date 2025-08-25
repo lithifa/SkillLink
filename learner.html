@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Skills | Knowvia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #121212, #1f1f1f);
+      background-image: radial-gradient(circle at top left, #222 20%, transparent 50%),
+                        radial-gradient(circle at bottom right, #111 20%, transparent 50%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      background-attachment: fixed;
+      background-size: cover;
+      color: #ffffff;
+    }
+
+    .container {
+      background: rgba(20, 20, 20, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-radius: 20px;
+      max-width: 1400px;
+      width: 100%;
+      padding: 40px;
+      box-shadow: 0 16px 50px rgba(0, 255, 200, 0.15);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 38px;
+      color: #00ffc8;
+      margin-bottom: 32px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .search-filter-container {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+      justify-content: center;
+    }
+
+    .search-filter-container input,
+    .search-filter-container select {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #00ffc8;
+      font-size: 15px;
+      background-color: #1a1a1a;
+      color: #fff;
+      transition: 0.3s ease all;
+    }
+
+    .search-filter-container select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D'12'%20height%3D'12'%20xmlns%3D'http%3A//www.w3.org/2000/svg'%3E%3Cpolygon%20points%3D'0%2C0%2012%2C0%206%2C8'%20fill%3D'%2300ffc8'%20/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 12px;
+      padding-right: 36px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: #1a1a1a;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 255, 200, 0.1);
+      transition: transform 0.2s ease-in-out;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .skill-card h3 {
+      font-size: 1.3rem;
+      color: #00ffc8;
+      margin-bottom: 6px;
+    }
+
+    .skill-card p {
+      margin-bottom: 4px;
+      color: #ccc;
+    }
+
+    .skill-meta {
+      font-size: 0.9rem;
+      color: #aaa;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .search-filter-container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Explore Micro-Skills on Knowvia</h1>
+
+    <div class="search-filter-wrapper" style="width:100%;max-width:800px;margin:0 auto 40px auto;padding:30px;background:#1a1a1a;border:1px solid #00ffc8;border-radius:16px;box-shadow:0 0 20px rgba(0,255,200,0.1);">
+  <div class="search-filter-container">
+    <input type="text" placeholder="Your Name" style="width:100%;max-width:360px" />
+    <input type="text" placeholder="Skill you want to learn" style="width:100%;max-width:360px" />
+    <select style="width:100%;max-width:360px">
+      <option value="">Select Category</option>
+      <option>Art</option>
+      <option>Music</option>
+      <option>Coding</option>
+      <option>Cooking</option>
+      <option>Language</option>
+      <option>Fitness</option>
+      <option>Photography</option>
+      <option>DIY</option>
+      <option>Career Guidance</option>
+      <option>Finance</option>
+      <option>Digital Marketing</option>
+      <option>Business Skills</option>
+      <option>Others</option>
+    </select>
+    <select style="width:100%;max-width:360px">
+      <option value="">Select Level</option>
+      <option>Beginner</option>
+      <option>Intermediate</option>
+      <option>Expert</option>
+    </select>
+    <select style="width:100%;max-width:360px">
+      <option value="">Mode</option>
+      <option>Online</option>
+      <option>Offline</option>
+    </select>
+    <select style="width:100%;max-width:360px">
+      <option value="">Price Range</option>
+      <option>Free</option>
+      <option>₹1 - ₹100</option>
+      <option>₹100 - ₹500</option>
+      <option>₹500+</option>
+    </select>
+    <button style="background-color:#00ffc8;color:#000;border:none;padding:12px 24px;border-radius:10px;font-weight:700;font-size:16px;cursor:pointer;width:100%;max-width:360px;margin-top:8px">Submit Preferences</button>
+  </div>
+</div>
+
+    <div class="skills-grid">
+  <!-- Skills will be dynamically inserted here after teacher posts -->
+</div>
+</div>
+  </div>
+</body>
+</html>

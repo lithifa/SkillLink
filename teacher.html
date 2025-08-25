@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teach a Skill | Knowvia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom right, #fef6f9, #e5f6ff);
+      color: #2c2c2c;
+      min-height: 100vh;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero {
+      width: 100%;
+      background: url('https://images.unsplash.com/photo-1603575448364-5698f3f2da36?auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      color: #ffffff;
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 12px 24px;
+      border-radius: 8px;
+    }
+
+    .container {
+      background: #ffffffcc;
+      border: 1px solid #ddeef4;
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      max-width: 700px;
+      width: 90%;
+      padding: 40px;
+      margin-top: -100px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 30px;
+      color: #348aa7;
+      margin-bottom: 16px;
+    }
+
+    p.subheading {
+      text-align: center;
+      font-size: 16px;
+      color: #555;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 6px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: #fdfdfd;
+      color: #333;
+      font-size: 14px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #84dcc6;
+      box-shadow: 0 0 0 2px #84dcc655;
+    }
+
+    button {
+      background-color: #348aa7;
+      color: #fff;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      font-weight: 700;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #28728d;
+      transform: scale(1.02);
+    }
+
+    footer {
+      margin-top: 40px;
+      color: #777;
+      font-size: 13px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <h1>Empower Your Passion — Teach What You Love</h1>
+  </div>
+
+  <div class="container">
+    <h2>Become a Micro-Teacher</h2>
+    <p class="subheading">Share your skills with your local community</p>
+    <form id="postSkillForm">
+      <label>Skill Title</label>
+      <input type="text" required />
+
+      <label>Description</label>
+      <textarea required></textarea>
+
+      <label>Category</label>
+      <select required>
+        <option value="">Select Category</option>
+        <option>Art</option>
+        <option>Music</option>
+        <option>Coding</option>
+        <option>Cooking</option>
+        <option>Language</option>
+        <option>Fitness</option>
+        <option>Photography</option>
+        <option>DIY</option>
+        <option>Career Guidance</option>
+        <option>Finance</option>
+        <option>Digital Marketing</option>
+        <option>Business Skills</option>
+        <option>Others</option>
+      </select>
+
+      <label>Skill Level</label>
+      <select required>
+        <option value="">Select Level</option>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Expert</option>
+      </select>
+
+      <label>Language</label>
+      <input type="text" placeholder="English, Telugu, etc." required />
+
+      <label>Price (₹)</label>
+      <input type="number" required />
+
+      <label>Location</label>
+      <select required>
+        <option value="">Select Mode</option>
+        <option>Online</option>
+        <option>Offline</option>
+      </select>
+
+      <label>Date</label>
+      <input type="date" required />
+
+      <label>Time</label>
+      <input type="time" required />
+
+      <label>Duration</label>
+      <select required>
+        <option value="">Select Duration</option>
+        <option>30 mins</option>
+        <option>1 hour</option>
+        <option>1.5 hours</option>
+        <option>2 hours</option>
+      </select>
+
+      <button type="submit">Post Verified Skill</button>
+    </form>
+  </div>
+
+  <footer>
+    © 2025 Knowvia. Designed with ❤️ to empower communities.
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('postSkillForm');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        form.reset();
+        alert("✅ Your skill has been posted successfully!");
+      });
+    });
+  </script>
+</body>
+</html>
